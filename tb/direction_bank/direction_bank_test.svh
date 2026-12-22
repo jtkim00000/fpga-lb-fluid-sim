@@ -1,7 +1,7 @@
-class sram_test extends uvm_test;
-    `uvm_component_utils(sram_test)
+class direction_bank_test extends uvm_test;
+    `uvm_component_utils(direction_bank_test)
 
-    sram_env m_top_env;
+    direction_bank_env m_top_env;
 
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -9,7 +9,7 @@ class sram_test extends uvm_test;
 
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
-        m_top_env = sram_env::type_id::create("m_top_env", this);
+        m_top_env = direction_bank_env::type_id::create("m_top_env", this);
     endfunction : build_phase
 
     virtual function void end_of_elaboration_phase(uvm_phase phase);
@@ -17,7 +17,7 @@ class sram_test extends uvm_test;
     endfunction : end_of_elaboration_phase
 
     virtual task run_phase(uvm_phase phase);
-        sram_sequence m_seq = sram_sequence::type_id::create("m_seq", this);
+        direction_bank_sequence m_seq = direction_bank_sequence::type_id::create("m_seq", this);
 
         phase.raise_objection(this);
         m_seq.start(m_top_env.m_agent.m_sequencer);
@@ -25,4 +25,4 @@ class sram_test extends uvm_test;
         phase.drop_objection(this);
     endtask : run_phase
 
-endclass : sram_test
+endclass : direction_bank_test

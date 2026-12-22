@@ -17,12 +17,12 @@ interface direction_bank_if #(
     clocking direction_bank_cb @(posedge clk)
         default input #1step output #0;
         input read_valid, read_data;
-        output clk, rst, read_enable, read_address, write_enable, write_address, write_data,
+        output rst, read_enable, read_address, write_enable, write_address, write_data;
     endclocking : direction_bank_cb
 
     clocking direction_bank_cbm @(posedge clk)
         default input #1step;
-        input clk, rst, read_enable, read_address, write_enable, write_address, write_data, read_valid, read_data;
+        input rst, read_enable, read_address, write_enable, write_address, write_data, read_valid, read_data;
     endclocking : direction_bank_cbm
 
     modport DUT (
