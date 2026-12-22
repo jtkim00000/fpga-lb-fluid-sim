@@ -1,7 +1,7 @@
 import numpy as np
 from matplotlib import colors, pyplot
 
-plot_every = 50
+plot_every = 1
 
 def distance(x1, y1, x2, y2):
     return np.sqrt((x2-x1)**2 + (y2-y1)**2)
@@ -39,7 +39,7 @@ def main():
     speed_min = -0.05
     speed_max = 0.28
     cmap = pyplot.get_cmap("inferno").copy() #viridis
-    cmap.set_bad("black")
+    cmap.set_bad("white")
     fig_h = 3.0
     fig_w = fig_h * (Nx / Ny)  # 12.0 x 3.0 inches for a 400x100 grid
     fig, ax = pyplot.subplots(figsize=(fig_w, fig_h))
