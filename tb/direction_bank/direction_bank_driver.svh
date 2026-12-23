@@ -24,11 +24,17 @@ class direction_bank_driver extends uvm_driver #(direction_bank_item);
             vif.direction_bank_cb.rst <= tr.rst;
             vif.direction_bank_cb.read_enable <= tr.read_enable;
             vif.direction_bank_cb.write_enable <= tr.write_enable;
-            vif.direction_bank_cb.write_adress <= tr.write_address;
+            vif.direction_bank_cb.write_address <= tr.write_address;
             vif.direction_bank_cb.read_address <= tr.read_address;
             vif.direction_bank_cb.write_data <= tr.write_data;
 
             @(vif.direction_bank_cb);
+
+            // The DUT has consumed this transaction. Drive an idle cycle so
+            // the previous write is not repeated while waiting for a new item.
+            vif.direction_bank_cb.rst <= 1'b0;
+            vif.direction_bank_cb.read_enable <= 1'b0;
+            vif.direction_bank_cb.write_enable <= 1'b0;
 
             seq_item_port.item_done();
 

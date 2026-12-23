@@ -7,7 +7,7 @@ module lbm_direction_banks (direction_bank_if direction_bank_if);
         for (i = 0; i < 9; i = i + 1) begin : direction_bank
 
             (* ram_style = "block" *)
-            logic signed [direction_bank_if.DATA_WIDTH-1:0] memory [0:direction_bank_if.NUM_CELLS-1];
+            logic signed [direction_bank_if.DATA_WIDTH-1:0] memory [0:NUM_CELLS-1];
 
             always_ff @(posedge direction_bank_if.clk) begin
                 if (direction_bank_if.write_enable && !direction_bank_if.rst)

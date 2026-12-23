@@ -7,12 +7,16 @@ class direction_bank_scoreboard extends uvm_scoreboard;
 
     uvm_analysis_imp #(direction_bank_item, direction_bank_scoreboard) ap_imp;
 
-    logic [63:0] expected_data;
+    typedef direction_bank_item #() item_t;
+    typedef item_t::data_t data_t;
+    typedef item_t::data_array_t data_array_t;
+    typedef item_t::addr_t addr_t;
+
+    data_array_t expected_data;
     bit          expected_valid = 0;
+    bit          have_expected_response = 0;
     int unsigned check_count = 0;
     int unsigned mismatch_count = 0;
-    typedef logic signed [63:0] data_t;
-    typedef bit [11:0] addr_t;
 
     typedef data_t bank_t [addr_t];
 
@@ -42,7 +46,10 @@ class direction_bank_scoreboard extends uvm_scoreboard;
         data_array_t return_memory;
 
         foreach(addr[i]) begin
-            return_memory[i] = reference_memory[i][addr[i]];
+            if (reference_memory[i].exists(addr[i]))
+                return_memory[i] = reference_memory[i][addr[i]];
+            else
+                return_memory[i] = 'x;
         end
 
         return return_memory;
@@ -51,7 +58,9 @@ class direction_bank_scoreboard extends uvm_scoreboard;
 
     virtual function void write(direction_bank_item tr);
  
-        if (tr.read_valid !== expected_valid) begin
+        // The monitor samples #1step before the edge, so these outputs are
+        // the response to the commands modeled by the previous sample.
+        if (have_expected_response && tr.read_valid !== expected_valid) begin
 
             ++mismatch_count;
 
@@ -65,7 +74,7 @@ class direction_bank_scoreboard extends uvm_scoreboard;
 
         end
 
-        if (tr.read_valid && expected_valid) begin
+        if (have_expected_response && tr.read_valid && expected_valid) begin
 
             foreach(expected_data[i]) begin
 
@@ -88,6 +97,8 @@ class direction_bank_scoreboard extends uvm_scoreboard;
             end
 
         end
+
+        have_expected_response = 1;
 
         if (tr.rst) begin
             expected_valid = 0;

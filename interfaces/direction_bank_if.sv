@@ -14,13 +14,13 @@ interface direction_bank_if #(
     logic [ADDR_WIDTH-1:0] write_address;
     logic signed [DATA_WIDTH-1:0] write_data [0:8];
 
-    clocking direction_bank_cb @(posedge clk)
+    clocking direction_bank_cb @(posedge clk);
         default input #1step output #0;
         input read_valid, read_data;
         output rst, read_enable, read_address, write_enable, write_address, write_data;
     endclocking : direction_bank_cb
 
-    clocking direction_bank_cbm @(posedge clk)
+    clocking direction_bank_cbm @(posedge clk);
         default input #1step;
         input rst, read_enable, read_address, write_enable, write_address, write_data, read_valid, read_data;
     endclocking : direction_bank_cbm
