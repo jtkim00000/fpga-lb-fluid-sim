@@ -1,6 +1,10 @@
-interface streaming_engine_if (input bit clk);
+interface streaming_engine_if #(
+    parameter int NX = 64,
+    parameter int NY = 64,
+    parameter int DATA_WIDTH = 64,
+    parameter int ADDR_WIDTH = (NX * NY > 1) ? $clog2(NX * NY) : 1
+) (input bit clk);
 
-    logic clk;
     logic rst;
     logic [ADDR_WIDTH-1:0] dest_address;
     logic read_valid;
