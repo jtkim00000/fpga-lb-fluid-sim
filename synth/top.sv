@@ -14,8 +14,6 @@ module top (
     logic clk_25MHz;
     logic clk_125MHz;
 
-    // The board XDC defines the only primary clock, on the clk input.
-    // clk_wiz_0 uses No_buffer because these buffers are external to it.
     IBUF clock_input_buffer (.I(clk), .O(clk_input));
     BUFG reference_clock_buffer (.I(clk_input), .O(clk_100MHz));
 
@@ -27,8 +25,7 @@ module top (
         .clk_in1(clk_100MHz)
     );
 
-    // Synchronize the asynchronous button and MMCM status on the reference
-    // clock, which keeps running even if the MMCM loses lock.
+    // VGA Output
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
     logic [1:0] reset_button_sync = 2'b00;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
@@ -42,8 +39,6 @@ module top (
         reset_request <= reset_button_sync[1] || !clock_locked_sync[1];
     end
 
-    // Assert from the registered request; release on the pixel clock after
-    // two edges. The initialization holds video in reset during startup.
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
     logic [1:0] video_reset_pipe = 2'b11;
 
@@ -54,14 +49,17 @@ module top (
             video_reset_pipe <= {video_reset_pipe[0], 1'b0};
     end
 
-    vga_wrapper vga (
-        .clk_25MHz(clk_25MHz),
-        .clk_125MHz(clk_125MHz),
-        .reset(video_reset_pipe[1]),
-        .hdmi_clk_n(hdmi_clk_n),
-        .hdmi_clk_p(hdmi_clk_p),
-        .hdmi_tx_n(hdmi_tx_n),
-        .hdmi_tx_p(hdmi_tx_p)
-    );
+    vga_wrapper_if vga_if (.clk(clk));
+
+    vga_wrapper vga (vga_if.DUT);
+
+    assign vga_if.clk_25MHz = clk_25MHz;
+    assign vga_if.clk_125MHz = clk_125MHz;
+    assign vga_if.reset = video_reset_pipe[1];
+
+    assign hdmi_clk_n = vga_if.hdmi_clk_n;
+    assign hdmi_clk_p = vga_if.hdmi_clk_p;
+    assign hdmi_tx_n = vga_if.hdmi_tx_n;
+    assign hdmi_tx_p = vga_if.hdmi_tx_p;
 
 endmodule : top

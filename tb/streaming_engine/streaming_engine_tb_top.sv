@@ -8,7 +8,7 @@ module streaming_engine_tb_top;
     bit clk;
     always #10ns clk = ~clk;
 
-    streaming_engine_if #(3, 3, 64) streaming_engine_if0 (clk);
+    streaming_engine_if #(3, 3) streaming_engine_if0 (clk);
     streaming_engine dut0 (streaming_engine_if0.DUT);
 
     initial begin
@@ -21,9 +21,9 @@ module streaming_engine_tb_top;
             streaming_engine_if0.read_data[i] = '0;
         end
 
-        uvm_config_db#(virtual streaming_engine_if #(3, 3, 64).TEST)::set(null, "uvm_test_top.m_top_env.m_agent.m_driver", "vif", streaming_engine_if0);
+        uvm_config_db#(virtual streaming_engine_if #(3, 3).TEST)::set(null, "uvm_test_top.m_top_env.m_agent.m_driver", "vif", streaming_engine_if0);
 
-        uvm_config_db#(virtual streaming_engine_if #(3, 3, 64).MONITOR)::set(null, "uvm_test_top.m_top_env.m_agent.m_monitor", "vif", streaming_engine_if0);
+        uvm_config_db#(virtual streaming_engine_if #(3, 3).MONITOR)::set(null, "uvm_test_top.m_top_env.m_agent.m_monitor", "vif", streaming_engine_if0);
 
         run_test("streaming_engine_test");
     end

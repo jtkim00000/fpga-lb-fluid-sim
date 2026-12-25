@@ -5,11 +5,11 @@ class streaming_engine_driver extends uvm_driver #(streaming_engine_item);
         super.new(name, parent);
     endfunction : new
 
-    virtual streaming_engine_if #(3, 3, 64).TEST vif;
+    virtual streaming_engine_if #(3, 3).TEST vif;
 
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
-        if(!uvm_config_db #(virtual streaming_engine_if #(3, 3, 64).TEST)::get(this, "", "vif", vif)) begin
+        if(!uvm_config_db #(virtual streaming_engine_if #(3, 3).TEST)::get(this, "", "vif", vif)) begin
             `uvm_fatal(get_type_name(), "Didn't get handle to virtual interface streaming_engine_if")
         end
     endfunction : build_phase

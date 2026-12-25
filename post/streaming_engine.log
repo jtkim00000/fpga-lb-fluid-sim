@@ -1,4 +1,4 @@
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2
 (C) 2007-2014 Mentor Graphics Corporation
@@ -19,7 +19,7 @@ UVM-1.2
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
 UVM_INFO @ 0: reporter [RNTST] Running test streaming_engine_test...
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
 -------------------------------------------------------------------
 Name                       Type                         Size  Value
 -------------------------------------------------------------------
@@ -44,14 +44,10 @@ uvm_test_top               streaming_engine_test        -     @343
       ap_imp               uvm_analysis_imp             -     @595 
 -------------------------------------------------------------------
 
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-INFO: [USF-XSim-96] XSim completed. Design snapshot 'streaming_engine_tb_top_behav' loaded.
-INFO: [USF-XSim-97] XSim simulation ran for 1000ns
-launch_simulation: Time (s): cpu = 00:00:05 ; elapsed = 00:00:46 . Memory (MB): peak = 1834.711 ; gain = 0.000
-run all
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 2051000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO ../../../../../../Github/fpga-lb-fluid-sim/tb/streaming_engine/streaming_engine_scoreboard.svh(99) @ 2051000: uvm_test_top.m_top_env.m_scoreboard [streaming_engine_SUMMARY] Checks: 2162, mismatches: 0
-UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 2051000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 2051000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO C:/Users/jance/Documents/Codex/2026-12-19/copy-this-into-the-new-chat/work/fp64-width-edit/tb/streaming_engine/streaming_engine_scoreboard.svh(99) @ 2051000: uvm_test_top.m_top_env.m_scoreboard [streaming_engine_SUMMARY] Checks: 2162, mismatches: 0
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 2051000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -67,4 +63,4 @@ UVM_FATAL :    0
 [UVMTOP]     1
 [streaming_engine_SUMMARY]     1
 
-$finish called at time : 2051 ns : File "C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+$finish called at time : 2051 ns : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699

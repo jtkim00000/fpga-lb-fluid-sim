@@ -5,7 +5,7 @@ class streaming_engine_monitor extends uvm_monitor;
         super.new(name, parent);
     endfunction : new
 
-    virtual streaming_engine_if #(3, 3, 64).MONITOR vif;
+    virtual streaming_engine_if #(3, 3).MONITOR vif;
 
     uvm_analysis_port #(streaming_engine_item) mon_analysis_port;
 
@@ -14,7 +14,7 @@ class streaming_engine_monitor extends uvm_monitor;
 
         mon_analysis_port = new("mon_analysis_port", this);
 
-        if(!uvm_config_db #(virtual streaming_engine_if #(3, 3, 64).MONITOR)::get(this, "", "vif", vif)) begin
+        if(!uvm_config_db #(virtual streaming_engine_if #(3, 3).MONITOR)::get(this, "", "vif", vif)) begin
             `uvm_fatal(get_type_name(), "Didn't get handle to virtual interface streaming_engine_if")
         end
     endfunction : build_phase

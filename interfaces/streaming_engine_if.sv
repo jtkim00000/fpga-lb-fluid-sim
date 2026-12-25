@@ -1,19 +1,18 @@
 interface streaming_engine_if #(
     parameter int NX = 64,
     parameter int NY = 64,
-    parameter int DATA_WIDTH = 64,
     parameter int ADDR_WIDTH = (NX * NY > 1) ? $clog2(NX * NY) : 1
 ) (input bit clk);
 
     logic rst;
     logic [ADDR_WIDTH-1:0] dest_address;
     logic read_valid;
-    logic [DATA_WIDTH-1:0] read_data [0:8];
+    logic [63:0] read_data [0:8];
     logic request_valid;
     logic [ADDR_WIDTH-1:0] read_address [0:8];
     logic read_enable;
     logic [ADDR_WIDTH-1:0] write_address;
-    logic [DATA_WIDTH-1:0] write_data [0:8];
+    logic [63:0] write_data [0:8];
     logic write_enable;
 
     clocking streaming_engine_cb @(posedge clk);
