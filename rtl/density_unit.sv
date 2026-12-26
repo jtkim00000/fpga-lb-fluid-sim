@@ -1,12 +1,11 @@
 module density_unit (density_unit_if.DUT density_unit_if);
 
-    localparam int ADDR_WIDTH = density_unit_if.ADDR_WIDTH;
     localparam int ADD_LATENCY   = 12;
     localparam int F8_DELAY      = 3 * ADD_LATENCY;  // 36
     localparam int TOTAL_LATENCY = 4 * ADD_LATENCY;  // 48
 
     logic [63:0] f8_delay [0:F8_DELAY-1];
-    logic [ADDR_WIDTH-1:0] address_delay [0:TOTAL_LATENCY-1];
+    logic [density_unit_if.ADDR_WIDTH-1:0] address_delay [0:TOTAL_LATENCY-1];
 
     logic [63:0] sum01;
     logic sum01_valid;
