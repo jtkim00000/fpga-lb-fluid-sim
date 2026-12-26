@@ -9,17 +9,7 @@ module momentum_unit_tb_top;
     always #10ns clk = ~clk;
 
     momentum_unit_if #(3, 3) momentum_unit_if0 (clk);
-    momentum_unit #(.NX(3), .NY(3)) dut0 (
-        .clk(clk),
-        .rst(momentum_unit_if0.rst),
-        .in_valid(momentum_unit_if0.in_valid),
-        .cell_address(momentum_unit_if0.cell_address),
-        .read_data(momentum_unit_if0.read_data),
-        .out_valid(momentum_unit_if0.out_valid),
-        .out_address(momentum_unit_if0.out_address),
-        .momentum_x(momentum_unit_if0.momentum_x),
-        .momentum_y(momentum_unit_if0.momentum_y)
-    );
+    momentum_unit dut0 (momentum_unit_if0.DUT);
 
     initial begin
         momentum_unit_if0.rst = 1'b1;

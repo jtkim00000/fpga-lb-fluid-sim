@@ -45,12 +45,8 @@ uvm_test_top               momentum_unit_test        -     @343
 ----------------------------------------------------------------
 
 UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-INFO: [USF-XSim-96] XSim completed. Design snapshot 'momentum_unit_tb_top_behav' loaded.
-INFO: [USF-XSim-97] XSim simulation ran for 1000ns
-launch_simulation: Time (s): cpu = 00:00:04 ; elapsed = 00:00:58 . Memory (MB): peak = 2894.766 ; gain = 0.000
-run all
 UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 20970000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO ../../../../../../Github/fpga-lb-fluid-sim/tb/momentum_unit/momentum_unit_scoreboard.svh(138) @ 20970000: uvm_test_top.m_top_env.m_scoreboard [momentum_unit_SUMMARY] Checks: 2315, results: 422, mismatches: 0
+UVM_INFO C:/Users/jance/Documents/Github/fpga-lb-fluid-sim/tb/momentum_unit/momentum_unit_scoreboard.svh(138) @ 20970000: uvm_test_top.m_top_env.m_scoreboard [momentum_unit_SUMMARY] Checks: 2315, results: 422, mismatches: 0
 UVM_INFO C:/AMDDesignTools/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 20970000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 

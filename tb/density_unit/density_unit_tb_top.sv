@@ -9,16 +9,7 @@ module density_unit_tb_top;
     always #10ns clk = ~clk;
 
     density_unit_if #(3, 3) density_unit_if0 (clk);
-    density_unit #(.NX(3), .NY(3)) dut0 (
-        .clk(clk),
-        .rst(density_unit_if0.rst),
-        .in_valid(density_unit_if0.in_valid),
-        .cell_address(density_unit_if0.cell_address),
-        .read_data(density_unit_if0.read_data),
-        .out_valid(density_unit_if0.out_valid),
-        .out_address(density_unit_if0.out_address),
-        .rho(density_unit_if0.rho)
-    );
+    density_unit dut0 (density_unit_if0.DUT);
 
     initial begin
         density_unit_if0.rst = 1'b1;
