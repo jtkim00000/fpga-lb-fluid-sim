@@ -2,13 +2,13 @@ module velocity_unit (velocity_unit_if.DUT velocity_unit_if);
 
     localparam int TOTAL_LATENCY = 57;
 
-    logic [ADDR_WIDTH-1:0] address_delay [0:TOTAL_LATENCY-1];
+    logic [velocity_unit_if.ADDR_WIDTH-1:0] address_delay [0:TOTAL_LATENCY-1];
 
     logic out_valid_x, out_valid_y;
 
     logic operands_valid;
 
-    assign operands_valid = rho_valid && momentum_valid && !rst;
+    assign operands_valid = velocity_unit_if.rho_valid && velocity_unit_if.momentum_valid && !velocity_unit_if.rst;
 
     fp64_div vx_div (
         .aclk(velocity_unit_if.clk),
@@ -41,7 +41,7 @@ module velocity_unit (velocity_unit_if.DUT velocity_unit_if);
     assign velocity_unit_if.out_valid = out_valid_y && out_valid_x && !velocity_unit_if.rst;
     assign velocity_unit_if.out_address = address_delay[TOTAL_LATENCY-1];
 
-    always_ff @(posedge clk) begin
+    always_ff @(posedge velocity_unit_if.clk) begin
         address_delay[0] <= velocity_unit_if.cell_address;
 
         for (int i = 1; i < TOTAL_LATENCY; i++)
